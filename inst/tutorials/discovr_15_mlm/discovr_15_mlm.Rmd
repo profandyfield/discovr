@@ -336,10 +336,10 @@ To set these contrasts, we first need to remember that the categories of `entity
 levels(sniff_tib$entity)
 ```
 
-Remembering this order, to set the contrasts we create a list using `list()`. We give this list a name (for example, [sniff_cons]{.alt}) and within the list we specify each contrast in turn. On the left-hand side of the equals sign we give the contrast a name. For example, I have called the first contrast `aliens_vs_non`. You can call them what you like but the names can't contain spaces. On the right-hand side we specify the contrast weights in Table 1. For example, for contrast 1 we specify [c(-1/2, 1/2, 1/2, -1/2)]{.alt}, which, remembering the order of the levels of `entity`,  means that the alien and shapeshifter conditions are assigned weights of $\frac{1}{2}$ whereas the human and mannequin conditions are assigned weights of $-\frac{1}{2}$.
+Remembering this order, to set the contrasts we create a grid of columns using `cbind()`. We give this grid a name (for example, [sniff_cons]{.alt}) and within the grid we specify each contrast in turn. On the left-hand side of the equals sign we give the contrast a name. For example, I have called the first contrast `aliens_vs_non`. You can call them what you like but the names can't contain spaces. On the right-hand side we specify the contrast weights in Table 1. For example, for contrast 1 we specify [c(1/2, -1/2, -1/2, 1/2)]{.alt}, which, remembering the order of the levels of `entity`,  means that the alien and shapeshifter conditions are assigned weights of $\frac{1}{2}$ whereas the human and mannequin conditions are assigned weights of $-\frac{1}{2}$.
 
 ```{r, eval = F}
-sniff_cons <- list(
+sniff_cons <- cbind(
   aliens_vs_non = c(1/2, -1/2, -1/2, 1/2),
   alien_vs_shape = c(1/2, 0, 0, -1/2),
   human_vs_manquin = c(0, 1/2, -1/2, 0)
